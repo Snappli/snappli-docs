@@ -7,6 +7,10 @@ sidebar:
 
 Registro de cambios destacados. Las fechas siguen el formato AAAA-MM-DD.
 
+## 2026-12
+
+- **Conectores más fáciles de configurar** (2026-12-03) — crear un conector pide solo lo esencial, y cada operación tiene su propia página, donde la pruebas antes de guardar y eliges con un clic los campos que verá la IA. Ver [Conectores](/desarrolladores/conectores/).
+
 ## 2026-11
 
 - **Cierre por inactividad e informes más exactos** (2026-11-27) — nueva opción **Resolver si el contacto no responde** en **Atención humana** (48 h por defecto): resuelve sola la conversación cuando tu equipo o la IA ya respondió y el contacto no vuelve a escribir, con una nota interna y sin avisar al agente; en Snappli completo cada equipo puede tener su plazo. Lo que espera a tu equipo nunca se cierra solo. Los informes cuentan cada vuelta del contacto como una conversación nueva, muestran **Sin responder** y **Esperan al cliente** en **Ahora mismo**, desglosan quién resolvió cada conversación y añaden la 1ª respuesta humana. Ver [Cuándo se resuelve una conversación](/producto/inbox/#cuándo-se-resuelve-una-conversación) e [Informes](/producto/informes/#cómo-se-cuentan-las-conversaciones).
