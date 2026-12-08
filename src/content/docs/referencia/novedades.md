@@ -9,6 +9,7 @@ Registro de cambios destacados. Las fechas siguen el formato AAAA-MM-DD.
 
 ## 2026-12
 
+- **Chats asignados sin respuesta** (2026-12-08) — si el agente asignado no contesta, avisamos al agente y a los supervisores (60 min por defecto) y, si lo activas, la IA retoma el chat con alcance limitado tras el tiempo que elijas. Las campañas de llamadas IA ya no llaman a quien un agente está atendiendo, y los chats de un agente que ya no está en la empresa vuelven a la IA. Ver [Atención humana](/producto/agentes/#atención-humana).
 - **Conectores más fáciles de configurar** (2026-12-03) — crear un conector pide solo lo esencial, y cada operación tiene su propia página, donde la pruebas antes de guardar y eliges con un clic los campos que verá la IA. Ver [Conectores](/desarrolladores/conectores/).
 
 ## 2026-11
