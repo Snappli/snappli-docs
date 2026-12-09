@@ -22,11 +22,31 @@ Mueves contactos entre etapas desde la vista kanban de contactos o al editar el 
 	<figcaption>Etapas de la plantilla Ecommerce en Configuración → Pipeline.</figcaption>
 </figure>
 
+## La IA guía el pipeline
+
+Con **Avanzar etapas del pipeline** activado en **Automatizaciones → Configuración general → Automatización**, el agente del equipo no solo mueve contactos: los **lleva por las etapas**.
+
+- **Responde primero.** Nunca deja de contestar una pregunta para pedir un dato.
+- **Pide lo que falta, de a uno.** Cuando el contacto muestra la intención que describe la siguiente etapa, pide **un dato por mensaje** de los que esa etapa exige, y termina invitándolo al siguiente paso. Si no lo da después de pedirlo dos veces, lo deja.
+- **Documentos.** Los pide solo cuando el contacto ya quiere continuar, uno por uno.
+- **No molesta de más.** No pide datos a quien ya es cliente y hace un trámite ni a quien no busca lo que ofreces.
+- **Deriva al final.** Al llegar a una etapa que solo mueve una persona (ver abajo), pasa la conversación al inbox con un **resumen** de lo que reunió y de lo que falta.
+
+No hace falta escribir nada de esto en las instrucciones del agente. Para que funcione bien:
+
+1. Escribe en cada etapa **cuándo entra un contacto** (la descripción). Es lo que la IA usa para decidir cuándo pedir sus datos; una etapa sin descripción no pide nada.
+2. Marca como **obligatorios** los datos que cada etapa necesita.
+3. Desactiva **La IA puede mover contactos a esta etapa** en las etapas que decide una persona.
+
+:::note
+Los contactos que aún no mostraron interés (siguen en la etapa de entrada) no pasan a una persona por inactividad cuando el pipeline está guiado: se cierran solos si no responden.
+:::
+
 ## Editar una etapa
 
 El editor de etapa tiene tres pestañas:
 
-1. **General** — nombre, color, descripción, **tipo de etapa** y si **la IA puede mover contactos a esta etapa**.
+1. **General** — nombre, color, **cuándo entra un contacto** (la descripción), **tipo de etapa** y si **la IA puede mover contactos a esta etapa**.
 2. **Acciones** — automatizaciones al entrar a la etapa (ver abajo).
 3. **Campos** — campos del contacto que son **obligatorios** antes de poder entrar a la etapa, y los **documentos** que exige.
 
@@ -44,7 +64,7 @@ Las plantillas ya traen marcadas sus etapas de cierre (por ejemplo *Ganado* y *P
 
 ### Etapas que solo mueve una persona
 
-Desactiva **La IA puede mover contactos a esta etapa** en las etapas que debe decidir alguien del equipo (por ejemplo, *Ganado* o *Inscrito*). La etapa muestra el aviso **Solo personas**: la IA no mete contactos en ella ni los saca, pero tu equipo sí puede moverlos.
+Desactiva **La IA puede mover contactos a esta etapa** en las etapas que debe decidir alguien del equipo (por ejemplo, *Ganado* o *Inscrito*). La etapa muestra el aviso **Solo personas**: la IA no mete contactos en ella ni los saca, pero tu equipo sí puede moverlos. Al llegar a una etapa así, la IA **pasa la conversación a una persona** con un resumen. Las plantillas traen sus etapas ganadas como *Solo personas*.
 
 Con el avance automático activado, la IA también mueve contactos al terminar una llamada que atendió ella ([WhatsApp](/canales/whatsapp-llamadas/#después-de-una-llamada-con-la-ia) o número telefónico), con lo que se habló en la llamada.
 
