@@ -124,13 +124,14 @@ npx @snappli/cli whoami
 | `webhooks test <id> --yes` | **Enviar prueba**, como en el panel | `webhooks:test` |
 | `webhooks retry <deliveryId> --yes` | Reintenta una entrega | `webhooks:test` |
 | `contacts upsert --file c.json [--idempotency-key k] --yes` | Crea el contacto o completa los campos vacíos del que ya existe | `contacts:write` |
+| `contacts upload <contactId> <campo> --file doc.pdf [--mime tipo] --yes` | Sube el archivo de un campo de archivo del contacto (queda pendiente de revisión) | `contacts:write` |
 | `connectors list` / `connectors get <id>` | Conectores y operaciones, como los ve la IA, sin secretos | `connectors:read` |
 | `connectors logs <id>` | Últimas 50 llamadas, con código, latencia y error | `connectors:read` |
 | `connectors test <id> <operación> [--args a.json] [--bound b.json] [--allow-write]` | Llama a tu API como lo haría la IA y muestra lo que leería | `connectors:test` |
 
 `webhooks test` y `webhooks retry` envían de verdad a la URL configurada en la integración, por eso necesitan `--yes`. Detalle de cada endpoint en [API de webhooks](/desarrolladores/webhooks-api/).
 
-`contacts upsert` escribe de verdad en tu organización, por eso también necesita `--yes`. El archivo lleva el cuerpo de [`POST /v1/contacts`](/desarrolladores/contactos/#crear-o-completar-un-contacto) (`--file -` lo lee de stdin) y se valida antes de enviarlo. Está disponible desde la versión 0.4.0.
+`contacts upsert` y `contacts upload` escriben de verdad en tu organización, por eso también necesitan `--yes`. El archivo lleva el cuerpo de [`POST /v1/contacts`](/desarrolladores/contactos/#crear-o-completar-un-contacto) (`--file -` lo lee de stdin) y se valida antes de enviarlo. `contacts upsert` está disponible desde la versión 0.4.0 y `contacts upload`, desde la 0.5.0. `contacts upload` deduce el tipo por la extensión (pdf, jpg, png, webp, heic); con otra extensión indica `--mime`.
 
 En `connectors test`, la operación puede ser su id o su nombre. `--args` lleva los argumentos que mandaría la IA, y `--bound` los valores de ejemplo para los parámetros ligados al contacto (`{"contact.phone":"+593…"}`). Una operación de escritura se ejecuta de verdad en tu sistema, por eso necesita `--allow-write`. Ver [API de conectores](/desarrolladores/conectores/#api-de-conectores).
 
@@ -184,6 +185,7 @@ Herramientas del servidor MCP:
 | `snappli_test_webhook` | Enviar prueba (`webhooks:test`, solo con `SNAPPLI_ALLOW_WRITE=1`) |
 | `snappli_retry_delivery` | Reintentar una entrega (`webhooks:test`, solo con `SNAPPLI_ALLOW_WRITE=1`) |
 | `snappli_upsert_contact` | Crear o completar un contacto (`contacts:write`, solo con `SNAPPLI_ALLOW_WRITE=1`) |
+| `snappli_upload_contact_file` | Subir el archivo de un campo de archivo del contacto (`contacts:write`, solo con `SNAPPLI_ALLOW_WRITE=1`) |
 | `snappli_connectors` | Conectores y operaciones, sin secretos (`connectors:read`) |
 | `snappli_connector_logs` | Últimas llamadas de un conector (`connectors:read`) |
 | `snappli_test_connector_operation` | Probar una operación (`connectors:test`; las escrituras solo con `SNAPPLI_ALLOW_WRITE=1`) |

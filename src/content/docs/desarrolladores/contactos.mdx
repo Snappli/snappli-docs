@@ -107,7 +107,7 @@ Hace lo mismo que crear un contacto a mano en el panel: lo coloca en la etapa de
 | `customFields` | objeto | Valores de campos personalizados **por su clave** (`{ "ciudad": "Quito" }`). Solo campos de la organización, no de un departamento |
 | `tags` | lista de strings (hasta 20) | Nombres de etiquetas que **ya existan** |
 
-Hace falta al menos un `phone` o un `email`. Si tu organización marcó campos como obligatorios al guardar, también se exigen aquí. Los campos de tipo archivo no se pueden enviar por la API.
+Hace falta al menos un `phone` o un `email`. Si tu organización marcó campos como obligatorios al guardar, también se exigen aquí. Los archivos no van en este cuerpo: se suben aparte, con [`POST /v1/contacts/:id/files/:fieldKey`](#subir-un-archivo-a-un-contacto), y los campos de tipo archivo no se aceptan en `customFields`.
 
 ### Respuesta
 
@@ -158,17 +158,58 @@ Si recoges datos en un formulario propio (o en una herramienta como Linkeate), h
 1. Guarda la API key (con solo `contacts:write`) en el servidor.
 2. Normaliza el teléfono a E.164 antes de enviarlo; uno mal formado devuelve `400`.
 3. Usa el id del envío como `Idempotency-Key` y un `source` propio de cada formulario.
-4. Si recibes `429`, `409` o un error `5xx`, reintenta con espera creciente y la misma clave. Con otro `4xx` no reintentes: revisa el mensaje.
+4. Si el formulario tiene archivos, súbelos después de crear el contacto, uno por campo (ver [Subir un archivo](#subir-un-archivo-a-un-contacto)).
+5. Si recibes `429`, `409` (salvo el de un archivo ya aprobado) o un error `5xx`, reintenta con espera creciente y la misma clave. Con otro `4xx` no reintentes: revisa el mensaje.
+
+## Subir un archivo a un contacto
+
+```http
+POST /api/v1/contacts/:id/files/:fieldKey
+```
+
+Necesita una clave con el permiso `contacts:write`. Sube el archivo de un **campo de tipo archivo** del contacto (por ejemplo, la cédula). El flujo es en dos pasos: crea el contacto con `POST /v1/contacts` y, con el `contact.id` de la respuesta, sube cada archivo a su campo.
+
+- `:fieldKey` es la clave del campo de archivo, que creas en **Configuración → Campos de contacto** con el tipo [Archivo](/producto/contactos/#campos-personalizados). Solo valen campos de la organización, no los de un departamento.
+- El cuerpo es `multipart/form-data` con el archivo en el campo `file`.
+- El campo define qué tipos admite (PDF e imágenes JPG, PNG, WebP o HEIC) y el tamaño máximo, hasta 25 MB.
+- El archivo queda **pendiente de revisión**: alguien de tu equipo lo aprueba o lo rechaza desde la ficha del contacto.
+- Si ya había un archivo pendiente o rechazado en ese campo, se reemplaza. Si ya estaba **aprobado**, no se pisa y la respuesta es `409`: elimínalo o recházalo en el panel antes de enviar otro.
+
+### Respuesta
+
+```json
+{
+  "key": "doc_identidad",
+  "file": {
+    "status": "PENDING",
+    "mimeType": "application/pdf",
+    "size": 183204,
+    "fileName": "cedula.pdf",
+    "uploadedAt": "2026-12-10T15:00:00.000Z"
+  }
+}
+```
+
+### Ejemplo
+
+```bash
+curl -sS -X POST "https://api.snappli.io/api/v1/contacts/ckv.../files/doc_identidad" \
+  -H "Authorization: Bearer sk_..." \
+  -F "file=@cedula.pdf;type=application/pdf"
+```
+
+También desde el [CLI](/desarrolladores/herramientas/) (`snappli contacts upload`) y el SDK (`client.contacts.uploadFile()`), disponibles a partir de la versión 0.5.0.
 
 ## Errores
 
 | Código | Cuándo |
 |--------|--------|
-| `400` | Datos inválidos: parámetros de consulta, teléfono que no es E.164, falta nombre, origen, teléfono o email, o un campo personalizado desconocido |
+| `400` | Datos inválidos: parámetros de consulta, teléfono que no es E.164, falta nombre, origen, teléfono o email, un campo personalizado desconocido, o un archivo vacío o de un tipo que el campo no admite |
 | `401` | API key ausente o inválida |
 | `403` | El plan no incluye acceso a la API, o la clave no tiene el permiso necesario (`missingScopes`) |
-| `404` | Contacto no encontrado |
-| `409` | Hay otra petición en curso para el mismo contacto o la misma `Idempotency-Key`; reintenta en unos segundos |
+| `404` | Contacto o campo de archivo no encontrado |
+| `409` | Hay otra petición en curso para el mismo contacto o la misma `Idempotency-Key` (reintenta en unos segundos), o el campo de archivo ya tiene un archivo aprobado |
+| `413` | El archivo supera los 25 MB |
 | `422` | La `Idempotency-Key` ya se usó con un cuerpo distinto |
 | `429` | Más de 120 peticiones por minuto; mira `Retry-After` |
 
@@ -183,7 +224,7 @@ Ejemplo de error de validación (`400`):
 ```
 
 :::note
-Hoy la API pública solo crea o completa contactos; no edita ni borra los existentes. Para reaccionar a cambios usa [webhooks](/desarrolladores/webhooks/).
+Hoy la API pública solo crea o completa contactos y sube sus archivos; no edita ni borra los existentes. Para reaccionar a cambios usa [webhooks](/desarrolladores/webhooks/).
 :::
 
 ## Relacionado

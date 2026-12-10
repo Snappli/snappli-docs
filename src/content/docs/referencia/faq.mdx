@@ -78,7 +78,7 @@ Sí: responde `2xx` en ~15 s; ante error, Snappli reintenta hasta 3 veces con ba
 
 ### ¿La API permite crear o editar contactos?
 
-Crear sí: `POST /v1/contacts` crea el contacto o completa los campos vacíos del que ya existe (permiso `contacts:write`). Editar o borrar contactos existentes todavía no. Ver [API de contactos](/desarrolladores/contactos/).
+Crear sí: `POST /v1/contacts` crea el contacto o completa los campos vacíos del que ya existe, y `POST /v1/contacts/:id/files/:fieldKey` sube sus archivos (permiso `contacts:write`). Editar o borrar contactos existentes todavía no. Ver [API de contactos](/desarrolladores/contactos/).
 
 ## Más ayuda
 
