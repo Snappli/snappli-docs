@@ -1,11 +1,11 @@
 ---
 title: API de contactos
-description: Endpoints para listar y obtener contactos de tu organización.
+description: Endpoints para listar, obtener y crear contactos de tu organización.
 ---
 
 import { LinkCard } from '@astrojs/starlight/components';
 
-La API pública expone hoy dos endpoints de **solo lectura** sobre contactos. Todas las peticiones requieren [autenticación](/desarrolladores/autenticacion/) con `Authorization: Bearer sk_…` y una clave con el permiso `contacts:read`.
+La API pública te deja **listar** y **obtener** contactos (permiso `contacts:read`) y **crear o completar** uno (permiso `contacts:write`). Todas las peticiones requieren [autenticación](/desarrolladores/autenticacion/) con `Authorization: Bearer sk_…`.
 
 ## Listar contactos
 
@@ -85,14 +85,92 @@ Si el contacto no existe, responde `404`:
 { "statusCode": 404, "message": "Contacto no encontrado", "error": "Not Found" }
 ```
 
+## Crear o completar un contacto
+
+```http
+POST /api/v1/contacts
+```
+
+Necesita una clave con el permiso `contacts:write`. Crea el contacto o, si ya existe uno con ese teléfono (o, si no envías teléfono, ese email), **completa solo sus campos vacíos**: nunca pisa lo que el contacto ya tiene. Así puedes reenviar el mismo formulario sin duplicar contactos.
+
+Hace lo mismo que crear un contacto a mano en el panel: lo coloca en la etapa de entrada del pipeline y dispara el evento `contact.created`. No inicia conversaciones ni envía mensajes.
+
+### Cuerpo
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `firstName` | string, obligatorio | Nombre |
+| `source` | string, obligatorio (hasta 60) | Origen del contacto, por ejemplo `linkeate:form-123` o `crm-acme`. Se guarda en el contacto al crearlo y no se cambia después |
+| `phone` | string | Teléfono en formato E.164 (`+593999999999`) |
+| `email` | string | Email |
+| `lastName`, `language`, `countryCode` | string | Opcionales |
+| `customFields` | objeto | Valores de campos personalizados **por su clave** (`{ "ciudad": "Quito" }`). Solo campos de la organización, no de un departamento |
+| `tags` | lista de strings (hasta 20) | Nombres de etiquetas que **ya existan** |
+
+Hace falta al menos un `phone` o un `email`. Si tu organización marcó campos como obligatorios al guardar, también se exigen aquí. Los campos de tipo archivo no se pueden enviar por la API.
+
+### Respuesta
+
+`201` si crea el contacto y `200` si ya existía:
+
+```json
+{
+  "created": true,
+  "contact": { "id": "ckv...", "firstName": "Ana", "phone": "+593999999999" },
+  "warnings": []
+}
+```
+
+`contact` es el mismo detalle que devuelve `GET /v1/contacts/:id`. `warnings` avisa de lo que se omitió sin fallar la petición:
+
+| `code` | Significado |
+|--------|-------------|
+| `UNKNOWN_TAG` | La etiqueta no existe en la organización y se ignoró (no se crean etiquetas) |
+| `FIELD_NOT_UPDATED` | El contacto ya existía y ese campo personalizado ya tenía valor; no se cambió |
+
+### Reintentos seguros
+
+Envía una cabecera `Idempotency-Key` (hasta 200 caracteres) única por envío, por ejemplo el id del envío del formulario. Durante 24 horas, repetir la petición con la misma clave y el mismo cuerpo devuelve la respuesta original con la cabecera `Idempotent-Replayed: true`, sin volver a ejecutar nada. Solo se guardan las respuestas correctas: si falló, puedes reintentar con la misma clave.
+
+### Ejemplo
+
+```bash
+curl -sS -X POST "https://api.snappli.io/api/v1/contacts" \
+  -H "Authorization: Bearer sk_..." \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: envio-8841" \
+  -d '{
+    "firstName": "Ana",
+    "phone": "+593999999999",
+    "email": "ana@example.com",
+    "source": "formulario-web",
+    "customFields": { "ciudad": "Quito" },
+    "tags": ["lead-web"]
+  }'
+```
+
+También desde el [CLI](/desarrolladores/herramientas/) (`snappli contacts upsert`, desde la versión 0.4.0) y el SDK (`client.contacts.upsert()`).
+
+### Enviar los contactos de un formulario
+
+Si recoges datos en un formulario propio (o en una herramienta como Linkeate), haz la llamada **desde tu servidor**, nunca desde el navegador: la API key no debe quedar a la vista.
+
+1. Guarda la API key (con solo `contacts:write`) en el servidor.
+2. Normaliza el teléfono a E.164 antes de enviarlo; uno mal formado devuelve `400`.
+3. Usa el id del envío como `Idempotency-Key` y un `source` propio de cada formulario.
+4. Si recibes `429`, `409` o un error `5xx`, reintenta con espera creciente y la misma clave. Con otro `4xx` no reintentes: revisa el mensaje.
+
 ## Errores
 
 | Código | Cuándo |
 |--------|--------|
-| `400` | Parámetros de consulta inválidos (fallo de validación) |
+| `400` | Datos inválidos: parámetros de consulta, teléfono que no es E.164, falta nombre, origen, teléfono o email, o un campo personalizado desconocido |
 | `401` | API key ausente o inválida |
-| `403` | El plan no incluye acceso a la API |
+| `403` | El plan no incluye acceso a la API, o la clave no tiene el permiso necesario (`missingScopes`) |
 | `404` | Contacto no encontrado |
+| `409` | Hay otra petición en curso para el mismo contacto o la misma `Idempotency-Key`; reintenta en unos segundos |
+| `422` | La `Idempotency-Key` ya se usó con un cuerpo distinto |
+| `429` | Más de 120 peticiones por minuto; mira `Retry-After` |
 
 Ejemplo de error de validación (`400`):
 
@@ -105,7 +183,7 @@ Ejemplo de error de validación (`400`):
 ```
 
 :::note
-La escritura de contactos y otros recursos aún no está disponible en la API pública. Para reaccionar a cambios usa [webhooks](/desarrolladores/webhooks/).
+Hoy la API pública solo crea o completa contactos; no edita ni borra los existentes. Para reaccionar a cambios usa [webhooks](/desarrolladores/webhooks/).
 :::
 
 ## Relacionado
