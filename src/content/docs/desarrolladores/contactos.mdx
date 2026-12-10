@@ -93,7 +93,7 @@ POST /api/v1/contacts
 
 Necesita una clave con el permiso `contacts:write`. Crea el contacto o, si ya existe uno con ese teléfono (o, si no envías teléfono, ese email), **completa solo sus campos vacíos**: nunca pisa lo que el contacto ya tiene. Así puedes reenviar el mismo formulario sin duplicar contactos.
 
-Hace lo mismo que crear un contacto a mano en el panel: lo coloca en la etapa de entrada del pipeline y dispara el evento `contact.created`. No inicia conversaciones ni envía mensajes.
+Hace lo mismo que crear un contacto a mano en el panel: lo coloca en la etapa de entrada del pipeline (si la organización tiene activado el avance automático de etapas, la IA elige la etapa inicial según los datos que llegaron, nunca una de cierre) y dispara el evento `contact.created`. No inicia conversaciones ni envía mensajes.
 
 ### Cuerpo
 
@@ -104,8 +104,22 @@ Hace lo mismo que crear un contacto a mano en el panel: lo coloca en la etapa de
 | `phone` | string | Teléfono en formato E.164 (`+593999999999`) |
 | `email` | string | Email |
 | `lastName`, `language`, `countryCode` | string | Opcionales |
-| `customFields` | objeto | Valores de campos personalizados **por su clave** (`{ "ciudad": "Quito" }`). Solo campos de la organización, no de un departamento |
+| `customFields` | objeto | Valores de campos personalizados **por su clave** (`{ "ciudad": "Quito" }`). Solo campos de la organización, no de un departamento. Cada valor se convierte según el tipo del campo (ver abajo) |
 | `tags` | lista de strings (hasta 20) | Nombres de etiquetas que **ya existan** |
+
+### Valores según el tipo de campo
+
+| Tipo | Qué se guarda |
+|------|---------------|
+| Texto | Texto; los números y casillas se vuelven texto y las listas se unen con coma |
+| Número | Texto numérico (acepta coma decimal) |
+| Casilla | Verdadero o falso; acepta `true`/`false`, `sí`/`no`, `1`/`0` |
+| Fecha | `AAAA-MM-DD` |
+| Lista | Debe ser una de las opciones del campo (sin distinguir mayúsculas ni acentos) |
+| Correo | Correo válido, en minúsculas |
+| Imagen | URL `http` o `https` |
+
+Un valor que no cuadra con su tipo no se guarda y la petición no falla: se informa en `warnings` con `INVALID_FIELD_VALUE`. Los valores vacíos se ignoran.
 
 Hace falta al menos un `phone` o un `email`. Si tu organización marcó campos como obligatorios al guardar, también se exigen aquí. Los archivos no van en este cuerpo: se suben aparte, con [`POST /v1/contacts/:id/files/:fieldKey`](#subir-un-archivo-a-un-contacto), y los campos de tipo archivo no se aceptan en `customFields`.
 
@@ -127,6 +141,7 @@ Hace falta al menos un `phone` o un `email`. Si tu organización marcó campos c
 |--------|-------------|
 | `UNKNOWN_TAG` | La etiqueta no existe en la organización y se ignoró (no se crean etiquetas) |
 | `FIELD_NOT_UPDATED` | El contacto ya existía y ese campo personalizado ya tenía valor; no se cambió |
+| `INVALID_FIELD_VALUE` | El valor no corresponde al tipo del campo (o a sus opciones) y no se guardó |
 
 ### Reintentos seguros
 
