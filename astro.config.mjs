@@ -84,6 +84,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Miembros y roles', slug: 'cuenta/miembros-y-roles' },
 						{ label: 'Organización', slug: 'cuenta/organizacion' },
+						{ label: 'Aviso de protección de datos', slug: 'cuenta/proteccion-de-datos' },
 						{ label: 'Mi cuenta', slug: 'cuenta/mi-cuenta' },
 						{ label: 'Passkeys', slug: 'cuenta/passkeys' },
 						{ label: 'Facturación y uso', slug: 'cuenta/facturacion' },

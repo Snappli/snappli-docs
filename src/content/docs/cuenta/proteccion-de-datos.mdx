@@ -1,0 +1,69 @@
+---
+title: Aviso de protección de datos
+description: Envía por el chat el enlace a la política de protección de datos de tu empresa al iniciar una conversación.
+---
+
+import { Steps, LinkCard } from '@astrojs/starlight/components';
+
+El **aviso de protección de datos** manda al cliente, por el chat, el enlace a la política de protección de datos personales de tu empresa. Sirve para **informar** al titular de los datos al inicio de la conversación, como piden leyes como la LOPDP de Ecuador.
+
+Está **apagado por defecto** y se activa por empresa.
+
+:::caution
+El aviso **informa, no recoge consentimiento**: no pide al cliente que acepte nada. Si tu empresa trata datos de menores, datos sensibles, envía marketing o transfiere datos al exterior, consulta con tu asesor legal si necesitas pedir una aceptación expresa. Snappli te da la herramienta; qué exige tu caso lo valida tu asesor legal o tu delegado de protección de datos.
+:::
+
+## Activarlo
+
+Ve a **Configuración → General**, abre **Protección de datos** y pulsa **Editar**.
+
+<Steps>
+
+1. Activa **Enviar la política de protección de datos por el chat**.
+2. Elige dónde está tu política:
+   - **Enlace propio**: la URL de una página o un PDF públicos de tu empresa. Debe empezar con `https://`.
+   - **Texto en Snappli**: escribes la política en Markdown y Snappli la publica en una página pública, `https://snappli.io/p/<tu-empresa>/privacidad`.
+3. Edita el **mensaje al cliente**. Usa `{url}` donde quieras el enlace; si no lo pones, va al final. Debajo ves una vista previa de cómo lo verá el cliente.
+4. Marca los **canales** donde se envía.
+5. Elige cada cuántos días se **vuelve a enviar** (por defecto 180; con 0 solo se envía la primera vez y cuando cambias la política).
+6. Guarda.
+
+</Steps>
+
+Mensaje por defecto:
+
+> Para atenderte usamos tus datos según nuestra política de protección de datos personales: {url}
+
+## Cuándo se envía
+
+| Canal | Cuándo |
+|---|---|
+| **Chat web** | Cuando el visitante escribe, antes de la primera respuesta de la IA. |
+| **Chat de WhatsApp** | Cuando el cliente escribe, antes de la primera respuesta de la IA. |
+| **Llamadas de WhatsApp** | La primera vez que se contesta la llamada, sea entrante o saliente. Llega al chat de esa conversación. No se envía por llamadas perdidas. |
+
+Reglas comunes:
+
+- Se envía **una vez por contacto**, aunque hable por varios canales. No se repite en cada conversación.
+- Se **vuelve a enviar** si cambia la política (el enlace o el texto) o si pasan los días que configuraste.
+- Si cambias solo el texto del mensaje, no se reenvía: lo que cuenta es la política.
+- Si activas el aviso en una empresa que ya tiene clientes, cada uno lo recibe la próxima vez que escribe o contesta una llamada.
+- Aparece en el inbox como un mensaje automático del sistema, y **no cuenta como respuesta** de la IA ni de tu equipo: no cambia a quién le toca contestar.
+- Si el envío falla, la conversación sigue con normalidad.
+
+En las llamadas salientes el aviso se envía cuando el cliente contesta, porque es entonces cuando WhatsApp permite escribirle sin plantilla. No se usa ninguna plantilla para esto.
+
+## Qué no incluye
+
+- **Número telefónico (troncal), Instagram, Messenger, Telegram, SMS y email**: todavía no envían el aviso. En las llamadas al número telefónico la IA ya avisa de que atiende un asistente virtual y de que la conversación queda registrada.
+- **Pedir aceptación** con botones: no está disponible.
+
+## Registro
+
+Cada envío queda guardado con el contacto, el canal, la fecha, el enlace y la versión de la política. Es la constancia de que se informó al cliente.
+
+## Relacionado
+
+<LinkCard title="Organización" description="Ajustes generales de tu empresa." href="/cuenta/organizacion/" />
+<LinkCard title="Widget web" description="Chat embebido en tu sitio." href="/canales/widget/" />
+<LinkCard title="Llamadas de WhatsApp" description="Cómo se contestan y se ven en el inbox." href="/canales/whatsapp-llamadas/" />
