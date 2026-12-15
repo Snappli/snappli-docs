@@ -72,9 +72,38 @@ Cada repetición sale a la **hora del primer envío**, en la zona horaria de tu 
 
 Si al llegar una repetición el envío anterior sigue en curso (por ejemplo, llamadas con reintentos pendientes), esa repetición se salta y se programa la siguiente.
 
+## No repetir a quien ya la recibió
+
+En una campaña de **WhatsApp o email** que se repite, por defecto cada envío le llega a **todos los que sigan en el segmento**, aunque ya la hayan recibido ayer. Para evitarlo, en **Cuándo** escribe un número en **No repetir a quien ya la recibió** (por ejemplo, 7).
+
+- Quien recibió esa campaña en los últimos **N días** se omite, con el motivo **Ya la recibió hace poco**.
+- Los días son **de calendario** en la zona horaria de tu organización: con 7 en una campaña semanal, el envío de la semana anterior no cuenta y todos la reciben otra vez.
+- Solo cuenta lo que se **envió**. A quien falló se le vuelve a intentar.
+- Se puede cambiar con la campaña ya en marcha; aplica desde el siguiente envío.
+- Vacío = sin regla (como hasta ahora). Cuenta solo la misma campaña: no limita lo que recibe un contacto de otras campañas.
+- Las campañas de llamadas no lo usan; tienen su propia regla de 30 días.
+
+## Ver qué se envió y cuándo
+
+- **Lista de campañas.** En una campaña recurrente, la columna de programación resume la regla (por ejemplo, «Cada día · hasta el 31/12/26 · 12 envíos»). Mientras le queden repeticiones, el estado es **Activa** (no «Completada») y se muestran el **Próximo** y el **Último envío**.
+- **Calendario.** Cambia a la vista **Calendario** para ver cada envío ya hecho, con sus cifras, y las **próximas repeticiones** proyectadas. Las pausadas no se proyectan.
+- **Detalle de la campaña.** El panel **Envíos** lista cada envío con sus cifras y las próximas fechas; al elegir uno, los resultados de abajo se filtran a ese envío.
+
+## Costo estimado
+
+En las campañas de **WhatsApp**, el detalle muestra un panel **Costo estimado**. Se calcula con lo que Meta informa de cada mensaje (si se cobra y de qué categoría: marketing, utilidad, autenticación o servicio) multiplicado por **tus tarifas**. Pulsa **Configurar tarifas** para ajustarlas a lo que te cobra Meta; Snappli no agrega recargo.
+
+- Es una **estimación**: la factura real es la de Meta.
+- Solo cuenta los mensajes enviados **desde que existe este panel**; los anteriores aparecen como «sin cobro informado».
+- Si un mensaje se cobró en una categoría sin tarifa, el panel avisa y no suma un total hasta que la configures.
+- El costo se desglosa por envío en las campañas recurrentes.
+- Las campañas de email y de llamadas no tienen este panel (las llamadas gastan [minutos de voz con IA](/producto/voz-minutos/)).
+
 ## Estados
 
 Una campaña pasa por: **Borrador → Programada → En ejecución → Completada**. También puede quedar **Pausada**, **Cancelada** o **Fallida**.
+
+Si tu empresa [pide aceptación de la política de datos](/cuenta/proteccion-de-datos/#pedir-aceptación), **ninguna campaña** (WhatsApp, email o llamadas) llega a quien **rechazó**; se omite con el motivo «Rechazó la política de datos». Quien no ha respondido sí la recibe.
 
 Al previsualizar la audiencia verás quién es **elegible** y quién se **omite** (y por qué), con opción de exportar.
 
@@ -106,6 +135,7 @@ No todos los contactos del segmento reciben llamada. En el detalle de la campañ
 | **Contacto bloqueado** | Lo bloqueaste en Snappli. |
 | **Sin teléfono** | No tiene número. |
 | **No dio permiso de llamada** | Rechazó la solicitud de permiso de WhatsApp. |
+| **Rechazó la política de datos** | Rechazó la [política de protección de datos](/cuenta/proteccion-de-datos/) (solo si pides aceptación). |
 
 **Un agente lo atiende.** La campaña no llama a quien una persona de tu equipo está atendiendo. Cuenta que el agente le haya **escrito en las últimas 24 horas** en un chat abierto o en cola; que el chat solo esté asignado a alguien no basta. Puedes cambiar el plazo (de 1 a 168 horas) o apagar la regla en **Automatización → Horario y atención → Chats asignados sin respuesta**. Antes de lanzar, el resumen te avisa cuántos contactos se omitirían (es una estimación: el estado cambia hasta la hora del envío).
 
