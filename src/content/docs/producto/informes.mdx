@@ -5,7 +5,7 @@ description: Resumen de la atención, IA, equipo y embudo del pipeline.
 
 import { Aside, LinkCard } from '@astrojs/starlight/components';
 
-Los **informes** (menú **Informes**) muestran de un vistazo cómo va tu atención. Puedes filtrar por fecha, equipo, canal y agente, y descargar todo en un **Excel**. Cada cifra se compara con el período anterior, y el icono ⓘ explica cómo se calcula.
+Los **informes** (menú **Informes**) muestran de un vistazo cómo va tu atención. Puedes filtrar por fecha, equipo, canal y agente, y descargar un **Excel** completo o un **PDF** de una página. Cada cifra se compara con el período anterior, y el icono ⓘ explica cómo se calcula.
 
 ## Disponibilidad
 
@@ -22,15 +22,28 @@ Los informes están incluidos en **todos los planes de Snappli completo** (Start
 
 En **Snappli para WhatsApp** no aparecen los filtros de equipo y canal ni la sección Embudo.
 
-## Exportar a Excel
+## Exportar a Excel o PDF
 
-El botón **Exportar** descarga un archivo `.xlsx` con lo que estás viendo: mismo período y mismos filtros. Trae una hoja por sección: Resumen, Por fecha, Embudo, Etiquetas, Intereses, Equipo, IA y, si tienes campañas, Campañas. Los porcentajes salen como números con formato y las fechas usan la zona horaria de tu empresa.
+El botón **Exportar** te deja elegir **Excel** o **PDF**. Los dos salen con lo que estás viendo: mismo período y mismos filtros.
+
+### Excel
+
+Un archivo `.xlsx`. Trae una hoja por sección: Resumen, Por fecha, Embudo, Etiquetas, Intereses, Equipo, IA y, si tienes campañas, Campañas. Los porcentajes salen como números con formato y las fechas usan la zona horaria de tu empresa.
 
 Si tu plan incluye campañas, la hoja **Campañas** solo aparece para los roles que las ven.
 
 <Aside type="caution" title="Hoja «Contactos»">
 Solo el **Propietario** y el **Administrador** reciben además la hoja **Contactos** (nombre, teléfono, email, etapa, etiquetas, interés, último agente y fechas) de los contactos nuevos del período. Tiene un tope de 50.000 filas y cada descarga queda registrada en la auditoría. Trátala como datos personales.
 </Aside>
+
+### PDF
+
+Un resumen de **una sola página** para compartir con dirección o marketing: el logo y el nombre de la empresa, el período y los filtros, seis cifras clave con su variación frente al período anterior, el embudo (con ganados y perdidos aparte), los intereses, las etiquetas y las campañas.
+
+- Cada lista muestra hasta 10 filas; si hay más, un aviso indica cuántas más hay en el Excel.
+- Las secciones sin datos (por ejemplo, una empresa sin campañas) no se dibujan.
+- El logo es el de tu empresa. Si no tiene o no se puede leer, el PDF sale solo con el nombre.
+- No incluye datos personales de contactos.
 
 ## Cómo se cuentan las conversaciones
 
