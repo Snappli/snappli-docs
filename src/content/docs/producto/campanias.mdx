@@ -72,6 +72,17 @@ Cada repetición sale a la **hora del primer envío**, en la zona horaria de tu 
 
 Si al llegar una repetición el envío anterior sigue en curso (por ejemplo, llamadas con reintentos pendientes), esa repetición se salta y se programa la siguiente.
 
+## No repetir a quien ya la recibió
+
+En una campaña de **WhatsApp o email** que se repite, por defecto cada envío le llega a **todos los que sigan en el segmento**, aunque ya la hayan recibido ayer. Para evitarlo, en **Cuándo** escribe un número en **No repetir a quien ya la recibió** (por ejemplo, 7).
+
+- Quien recibió esa campaña en los últimos **N días** se omite, con el motivo **Ya la recibió hace poco**.
+- Los días son **de calendario** en la zona horaria de tu organización: con 7 en una campaña semanal, el envío de la semana anterior no cuenta y todos la reciben otra vez.
+- Solo cuenta lo que se **envió**. A quien falló se le vuelve a intentar.
+- Se puede cambiar con la campaña ya en marcha; aplica desde el siguiente envío.
+- Vacío = sin regla (como hasta ahora). Cuenta solo la misma campaña: no limita lo que recibe un contacto de otras campañas.
+- Las campañas de llamadas no lo usan; tienen su propia regla de 30 días.
+
 ## Ver qué se envió y cuándo
 
 - **Lista de campañas.** En una campaña recurrente, la columna de programación resume la regla (por ejemplo, «Cada día · hasta el 31/12/26 · 12 envíos»). Mientras le queden repeticiones, el estado es **Activa** (no «Completada») y se muestran el **Próximo** y el **Último envío**.
