@@ -40,6 +40,26 @@ Si a un contacto le falta el dato de una variable (por ejemplo, un campo persona
 
 </Steps>
 
+## Probar una campaña
+
+Antes de lanzarla, puedes enviar una **prueba** a tus propios números. En el detalle de la campaña (también en borrador) pulsa **Probar**:
+
+<Steps>
+
+1. Se abre la lista de tus [contactos de prueba](/producto/contactos/#contactos-de-prueba). Elige a **uno, varios o todos** (máximo 10 por prueba). Recuerda tu última selección.
+2. Los que no sirven para el canal aparecen **no disponibles**, con el motivo: en email hace falta un correo, en llamadas se excluye a quien pidió no ser llamado, y los contactos bloqueados no se usan.
+3. Pulsa **Enviar prueba**. Verás el resultado de cada contacto y se actualiza solo mientras algo siga en curso: **enviado** o **no entregado** (con el error de WhatsApp si lo hubo), el resultado de la llamada, y un enlace al chat.
+
+</Steps>
+
+Cómo funciona:
+
+- **Es la campaña real, pero aparte.** Se usa la misma plantilla, variables y guion, pero la prueba **no lanza la campaña**, no cambia su estado y **no cuenta** en sus resultados, en los cupos del plan ni en la recurrencia. Puedes repetirla las veces que quieras.
+- **Solo a contactos de prueba.** No se puede enviar una prueba a un teléfono que no esté en **Números de prueba**. Si el teléfono todavía no es un contacto, se crea al enviar.
+- **Llamadas IA.** La IA llama de verdad, **sin respetar la ventana horaria** y con un solo intento. Si el contacto aún no dio permiso de llamada por WhatsApp, primero se le pide (Meta admite 1 solicitud cada 24 horas).
+- **Consumo real.** Los mensajes se entregan y las llamadas gastan minutos de IA: cuentan en tu consumo como cualquier otro envío.
+- **Límite.** Hasta **30 pruebas por campaña cada 24 horas**.
+
 ## Programación y recurrencia
 
 - **Programación** — define fecha y hora de envío.
