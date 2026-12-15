@@ -80,8 +80,8 @@ export const FULL_PLANS: Plan[] = [
 	{
 		id: 'business',
 		name: 'Business',
-		monthly: 239,
-		yearly: 2_390,
+		monthly: 299,
+		yearly: 2_990,
 		users: 10,
 		activeContacts: 10_000,
 		channels: null,
@@ -101,8 +101,8 @@ export const FULL_PLANS: Plan[] = [
 	{
 		id: 'enterprise',
 		name: 'Enterprise',
-		monthly: 399,
-		yearly: 3_990,
+		monthly: 599,
+		yearly: 5_990,
 		fromPrice: true,
 		users: 20,
 		activeContacts: 25_000,
