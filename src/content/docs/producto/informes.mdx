@@ -3,9 +3,9 @@ title: Informes
 description: Resumen de la atención, IA, equipo y embudo del pipeline.
 ---
 
-import { LinkCard } from '@astrojs/starlight/components';
+import { Aside, LinkCard } from '@astrojs/starlight/components';
 
-Los **informes** (menú **Informes**) muestran de un vistazo cómo va tu atención. Puedes filtrar por fecha, equipo, canal y agente, y exportar cada sección a CSV. Cada cifra se compara con el período anterior, y el icono ⓘ explica cómo se calcula.
+Los **informes** (menú **Informes**) muestran de un vistazo cómo va tu atención. Puedes filtrar por fecha, equipo, canal y agente, y descargar todo en un **Excel**. Cada cifra se compara con el período anterior, y el icono ⓘ explica cómo se calcula.
 
 ## Disponibilidad
 
@@ -15,12 +15,22 @@ Los informes están incluidos en **todos los planes de Snappli completo** (Start
 
 | Sección | Qué ves |
 |---------|---------|
-| **Resumen** | **Ahora mismo** (sin responder, esperando al cliente, esperando agente y agentes en línea, se actualiza cada minuto), lo destacado del período, conversaciones nuevas y resueltas, contactos nuevos, 1ª respuesta, actividad frente al período anterior, % resuelto por la IA, **¿Cuándo te escriben?** (día y hora), canales y **¿De qué te escriben?** (etiquetas más usadas) |
+| **Resumen** | **Ahora mismo** (sin responder, esperando al cliente, esperando agente y agentes en línea, se actualiza cada minuto), lo destacado del período, conversaciones nuevas y resueltas, contactos nuevos, 1ª respuesta, actividad frente al período anterior, % resuelto por la IA, **¿Cuándo te escriben?** (día y hora), canales, **¿De qué te escriben?** (etiquetas de las conversaciones), **Intereses** (qué eligen tus contactos en un campo de lista, p. ej. la carrera) y **Etiquetas** de contacto |
 | **IA** | % de conversaciones que resolvió la IA, cuántas pasaron a una persona, quién cerró las resueltas y quién contestó cada día |
 | **Equipo** | Los agentes que más resuelven, cuántas tienen sin responder, su tiempo de 1ª respuesta (desde que se les asigna la conversación) y la tabla completa |
-| **Embudo** | Contactos por etapa del pipeline, ganados, perdidos y % que avanza de una etapa a la siguiente. Solo en Snappli completo |
+| **Embudo** | Contactos por etapa del pipeline, ganados, perdidos y % que avanza de una etapa a la siguiente. Debajo de cada etapa, quién movió a los contactos: IA, agente o masivo. Solo en Snappli completo |
 
 En **Snappli para WhatsApp** no aparecen los filtros de equipo y canal ni la sección Embudo.
+
+## Exportar a Excel
+
+El botón **Exportar** descarga un archivo `.xlsx` con lo que estás viendo: mismo período y mismos filtros. Trae una hoja por sección: Resumen, Por fecha, Embudo, Etiquetas, Intereses, Equipo, IA y, si tienes campañas, Campañas. Los porcentajes salen como números con formato y las fechas usan la zona horaria de tu empresa.
+
+Si tu plan incluye campañas, la hoja **Campañas** solo aparece para los roles que las ven.
+
+<Aside type="caution" title="Hoja «Contactos»">
+Solo el **Propietario** y el **Administrador** reciben además la hoja **Contactos** (nombre, teléfono, email, etapa, etiquetas, interés, último agente y fechas) de los contactos nuevos del período. Tiene un tope de 50.000 filas y cada descarga queda registrada en la auditoría. Trátala como datos personales.
+</Aside>
 
 ## Cómo se cuentan las conversaciones
 
