@@ -3,7 +3,7 @@ title: Asistentes de IA (ChatGPT, Claude, Gemini)
 description: Conecta tu asistente de IA a Snappli para consultar tu información y dejar propuestas que tú apruebas.
 ---
 
-Puedes conectar **Claude**, **ChatGPT** o **Gemini** a tu cuenta de Snappli y preguntarle en una conversación cosas como «¿qué contactos llevan una semana detenidos?» o «¿cómo van mis campañas?». Está disponible desde el plan **Pro**.
+Puedes conectar **Claude**, **ChatGPT** o **Gemini** a tu cuenta de Snappli y preguntarle en una conversación cosas como «¿qué contactos llevan una semana detenidos?» o «¿cómo van mis campañas?». Consultar está disponible desde el plan **Pro**; que el asistente deje propuestas o cree segmentos, desde **Business**.
 
 El asistente **nunca envía mensajes ni cambia datos por sí solo**. Solo ve lo que tu rol ya te permite ver, y todo lo que quiera cambiar lo deja como una **propuesta** que una persona aprueba en Snappli.
 
@@ -15,7 +15,7 @@ El asistente **nunca envía mensajes ni cambia datos por sí solo**. Solo ve lo 
    - **Claude:** Ajustes → Conectores → Añadir conector personalizado.
    - **ChatGPT:** Ajustes → Apps → Modo desarrollador → Crear app (autenticación OAuth).
    - **Gemini:** Personalizar → Conectores → Añadir conector personalizado.
-4. Se abre una ventana de Snappli: elige la empresa y aprueba el acceso. Si el asistente pide poder dejar propuestas, verás la casilla **Permitir que deje propuestas**; es opcional.
+4. Se abre una ventana de Snappli: elige la empresa y aprueba el acceso. Si el asistente pide poder dejar propuestas y tu plan es Business o superior, verás la casilla **Permitir que deje propuestas**; es opcional.
 
 Puedes desconectar tu asistente en **Mi cuenta → Asistente de IA**. Los administradores ven y desconectan los de toda la empresa en **Configuración → Asistentes de IA**; si apagan la función, se desconectan todos.
 
@@ -35,7 +35,7 @@ Los contactos que rechazaron el aviso de protección de datos no se muestran. El
 
 ## Propuestas
 
-Si diste permiso de escritura, el asistente puede dejar propuestas. No se aplica nada hasta que las apruebas en **Mi cuenta → Asistente de IA → Propuestas**.
+Disponibles desde el plan **Business**. Si diste permiso al conectar, el asistente puede dejar propuestas. Si subes de plan con el asistente ya conectado, desconéctalo y vuelve a conectarlo para dar ese permiso. No se aplica nada hasta que las apruebas en **Mi cuenta → Asistente de IA → Propuestas**.
 
 | Propuesta | Quién puede aprobarla |
 | --- | --- |
