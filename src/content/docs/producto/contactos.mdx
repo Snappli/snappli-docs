@@ -88,6 +88,18 @@ En cada campo de archivo puedes activar **La IA lo valida y aprueba** (necesita 
 
 Si una etapa del pipeline exige documentos **aprobados**, los aprobados por la IA cuentan.
 
+### Copiar datos del documento al contacto
+
+Con la aprobación por IA activa, aparece **Datos que se leen del documento**. Añade una fila por cada dato: **qué leer** (con tus palabras: «nombres», «apellidos», «número de cédula») y **a qué campo del contacto va** (Nombre, Apellido, Email o un campo propio de texto, número, fecha o email).
+
+- Solo se copia cuando la IA **aprueba** el documento. Si queda por revisar, no se toca el contacto.
+- Por defecto **solo rellena campos vacíos**. Un nombre dudoso (por ejemplo «Mi amor») cuenta como vacío. Activa **Reemplazar si el contacto ya tiene un valor** en una fila para que cambie el dato existente.
+- La IA solo copia lo que lee con total certeza, tal como aparece en el documento. Un dato que no se lee bien no se copia.
+- Cada cambio queda en el registro de auditoría con el valor anterior.
+- Esos datos no aparecen en el chat ni en el texto que ve el asistente.
+
+Revisa en los primeros contactos que los datos se copien bien antes de activar **Reemplazar**.
+
 Por ahora la IA reconoce documentos en **imágenes**; los PDF se guardan con **Guardar como…** o **Subir**. En el [pipeline](/producto/pipeline/#documentos-obligatorios) puedes exigir que un documento esté subido o aprobado para entrar a una etapa.
 
 ## Etiquetas de contacto
