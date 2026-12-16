@@ -9,15 +9,15 @@ El asistente **nunca envía mensajes ni cambia datos por sí solo**. Solo ve lo 
 
 ## Conectar un asistente
 
-1. Un administrador activa **Integraciones → Asistentes de IA → Permitir conexiones en tu empresa**.
-2. Copia la **URL del servidor MCP** que aparece ahí.
-3. En tu asistente, añade un conector personalizado con esa URL:
+1. Un administrador activa **Configuración → Asistentes de IA → Permitir en tu empresa** (solo la primera vez).
+2. Cada persona abre **Mi cuenta → Asistente de IA** y copia el enlace. También se llega desde el menú de tu avatar.
+3. En tu asistente, añade un conector personalizado con ese enlace:
    - **Claude:** Ajustes → Conectores → Añadir conector personalizado.
    - **ChatGPT:** Ajustes → Apps → Modo desarrollador → Crear app (autenticación OAuth).
    - **Gemini:** Personalizar → Conectores → Añadir conector personalizado.
 4. Se abre una ventana de Snappli: elige la empresa y aprueba el acceso. Si el asistente pide poder dejar propuestas, verás la casilla **Permitir que deje propuestas**; es opcional.
 
-Puedes revocar cualquier conexión en **Integraciones → Asistentes de IA**. Si un administrador apaga la función, se revocan todas.
+Puedes desconectar tu asistente en **Mi cuenta → Asistente de IA**. Los administradores ven y desconectan los de toda la empresa en **Configuración → Asistentes de IA**; si apagan la función, se desconectan todos.
 
 ## Qué puede consultar
 
@@ -35,7 +35,7 @@ Los contactos que rechazaron el aviso de protección de datos no se muestran. El
 
 ## Propuestas
 
-Si diste permiso de escritura, el asistente puede dejar propuestas. No se aplica nada hasta que las apruebas en **Integraciones → Asistentes de IA → Propuestas del asistente**.
+Si diste permiso de escritura, el asistente puede dejar propuestas. No se aplica nada hasta que las apruebas en **Mi cuenta → Asistente de IA → Propuestas**.
 
 | Propuesta | Quién puede aprobarla |
 | --- | --- |
