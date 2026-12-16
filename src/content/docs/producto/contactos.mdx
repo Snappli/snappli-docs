@@ -74,8 +74,19 @@ Formas de guardarlo:
 En la ficha del contacto ves la miniatura y el estado, y puedes **Aprobar**, **Rechazar** con motivo, **Reemplazar** o **Quitar**. Un archivo nuevo o reemplazado siempre vuelve a **Por revisar**, y todos los cambios quedan en el registro de auditoría.
 
 :::note[Lo que nunca hace la IA]
-La IA no aprueba documentos ni reemplaza uno que ya está por revisar o aprobado. Al contacto solo le confirma que **lo recibió**: nunca le dice que está validado ni que su pago está confirmado hasta que alguien del equipo lo aprueba. Si un documento fue rechazado, le explica el motivo y le pide que lo envíe de nuevo.
+Por defecto la IA no aprueba documentos, y nunca reemplaza uno que ya está por revisar o aprobado. Al contacto solo le confirma que **lo recibió**: nunca le dice que está validado ni que su pago está confirmado hasta que figure como aprobado. Si un documento fue rechazado, le explica el motivo y le pide que lo envíe de nuevo.
 :::
+
+### Que la IA valide y apruebe
+
+En cada campo de archivo puedes activar **La IA lo valida y aprueba** (necesita **La IA lo reconoce en el chat**) y escribir los **criterios** para darlo por válido: legible, completo, del tipo correcto, vigente… Cada empresa define los suyos.
+
+- Si el documento cumple todos los criterios sin lugar a dudas, queda **Aprobado**, marcado como «validado y aprobado por la IA», y se registra en la auditoría.
+- Si no los cumple o la IA duda, queda **Por revisar** para una persona. La IA nunca rechaza por su cuenta.
+- Una imagen no prueba todo: no actives esta opción en documentos que necesitan una comprobación externa, como un comprobante de pago (la IA no puede ver si el dinero llegó).
+- Si el contacto reenvía un documento y ya hay uno por revisar o aprobado, no se reemplaza.
+
+Si una etapa del pipeline exige documentos **aprobados**, los aprobados por la IA cuentan.
 
 Por ahora la IA reconoce documentos en **imágenes**; los PDF se guardan con **Guardar como…** o **Subir**. En el [pipeline](/producto/pipeline/#documentos-obligatorios) puedes exigir que un documento esté subido o aprobado para entrar a una etapa.
 
