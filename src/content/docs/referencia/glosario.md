@@ -26,6 +26,7 @@ sidebar:
 | **Conector** | Conexión con la API de tu sistema que la IA puede usar durante la conversación |
 | **Operación** | Cada llamada que la IA puede hacer a través de un conector (de lectura o de escritura) |
 | **Evento entrante** | Aviso firmado que tu sistema envía a Snappli para que mande una plantilla de WhatsApp al contacto |
+| **Propuesta del asistente** | Cambio que tu asistente de IA sugiere y que una persona aprueba o rechaza antes de que se aplique. Ver [Asistentes de IA](/producto/asistentes-ia/) |
 | **MCP** | Protocolo con el que tu agente de código (Claude Code, Cursor…) usa herramientas externas, como las de Snappli |
 | **Skill** | Instrucciones que le enseñan a tu agente de código a integrar con Snappli |
 | **Add-on / Complemento** | Extra de facturación (capacidad o funciones) que sumas sin cambiar de plan |

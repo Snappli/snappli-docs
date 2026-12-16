@@ -60,6 +60,7 @@ export default defineConfig({
 						{ label: 'Campañas', slug: 'producto/campanias' },
 						{ label: 'Equipos', slug: 'producto/equipos' },
 						{ label: 'Informes', slug: 'producto/informes' },
+						{ label: 'Asistentes de IA', slug: 'producto/asistentes-ia' },
 						{ label: 'Minutos de voz con IA', slug: 'producto/voz-minutos' },
 						{ label: 'Llamadas IA salientes', slug: 'producto/llamadas-ia-salientes' },
 						{ label: 'Supervisar llamadas en vivo', slug: 'producto/supervisar-llamadas' },
