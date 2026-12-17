@@ -225,6 +225,8 @@ export const ADDONS = {
 		/** Minuto extra con agente del número telefónico. */
 		phoneAgentMinute: 0.04,
 		onboarding: 149,
+		/** Hora de soporte gestionado extra (por hora o fracción, opt-in en Uso). */
+		supportHour: 45,
 	},
 	ws: {
 		activeContacts100: 5,
