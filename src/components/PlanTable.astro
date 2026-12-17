@@ -21,6 +21,7 @@ type RowKey =
 	| 'teams'
 	| 'organizations'
 	| 'kbFragments'
+	| 'storageGb'
 	| 'aiCredits'
 	| 'recipientsPerSend'
 	| 'recipientsPerMonth'
@@ -47,6 +48,7 @@ const DEFAULT_ROWS: Record<Props['product'], RowKey[]> = {
 		'teams',
 		'organizations',
 		'kbFragments',
+		'storageGb',
 		'aiCredits',
 		'recipientsPerSend',
 		'campaignEmails',
@@ -64,6 +66,7 @@ const DEFAULT_ROWS: Record<Props['product'], RowKey[]> = {
 		'activeContacts',
 		'channels',
 		'kbFragments',
+		'storageGb',
 		'aiCredits',
 		'recipientsPerMonth',
 		'reports',
@@ -92,6 +95,7 @@ const ROWS: Record<RowKey, { label: string; value: (plan: Plan) => string }> = {
 	teams: { label: 'Equipos', value: (p) => limit(p.teams) },
 	organizations: { label: 'Empresas (organizaciones)', value: (p) => limit(p.organizations) },
 	kbFragments: { label: 'Fragmentos de conocimiento', value: (p) => limit(p.kbFragments) },
+	storageGb: { label: 'Almacenamiento', value: (p) => `${formatNumber(p.storageGb)} GB` },
 	aiCredits: { label: 'Créditos de IA/mes', value: (p) => formatCredits(p.aiCredits) },
 	recipientsPerSend: {
 		label: 'Envíos masivos por WhatsApp',

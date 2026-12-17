@@ -18,6 +18,8 @@ export type Plan = {
 	teams: number | null;
 	organizations: number;
 	kbFragments: number | null;
+	/** GB de archivos guardados por empresa (`max_storage_gb`). */
+	storageGb: number;
 	aiCredits: number;
 	/** Snappli completo: destinatarios por envío. */
 	recipientsPerSend?: number;
@@ -46,6 +48,7 @@ export const FULL_PLANS: Plan[] = [
 		teams: 1,
 		organizations: 1,
 		kbFragments: 400,
+		storageGb: 10,
 		aiCredits: 29_000_000,
 		recipientsPerSend: 1_000,
 		campaignEmails: 0,
@@ -67,6 +70,7 @@ export const FULL_PLANS: Plan[] = [
 		teams: 3,
 		organizations: 1,
 		kbFragments: 2_000,
+		storageGb: 25,
 		aiCredits: 50_000_000,
 		recipientsPerSend: 5_000,
 		campaignEmails: 15_000,
@@ -88,6 +92,7 @@ export const FULL_PLANS: Plan[] = [
 		teams: 10,
 		organizations: 1,
 		kbFragments: 8_000,
+		storageGb: 50,
 		aiCredits: 90_000_000,
 		recipientsPerSend: 10_000,
 		campaignEmails: 25_000,
@@ -110,6 +115,7 @@ export const FULL_PLANS: Plan[] = [
 		teams: null,
 		organizations: 2,
 		kbFragments: null,
+		storageGb: 250,
 		aiCredits: 150_000_000,
 		recipientsPerSend: 25_000,
 		campaignEmails: 50_000,
@@ -134,6 +140,7 @@ export const WS_PLANS: Plan[] = [
 		teams: 1,
 		organizations: 1,
 		kbFragments: 50,
+		storageGb: 1,
 		aiCredits: 1_000_000,
 		recipientsPerMonth: 0,
 		campaignEmails: 0,
@@ -155,6 +162,7 @@ export const WS_PLANS: Plan[] = [
 		teams: 1,
 		organizations: 1,
 		kbFragments: 200,
+		storageGb: 5,
 		aiCredits: 9_000_000,
 		recipientsPerMonth: 1_000,
 		campaignEmails: 0,
@@ -176,6 +184,7 @@ export const WS_PLANS: Plan[] = [
 		teams: 1,
 		organizations: 1,
 		kbFragments: 600,
+		storageGb: 10,
 		aiCredits: 18_000_000,
 		recipientsPerMonth: 5_000,
 		campaignEmails: 0,
@@ -197,6 +206,7 @@ export const WS_PLANS: Plan[] = [
 		teams: 1,
 		organizations: 1,
 		kbFragments: 2_000,
+		storageGb: 25,
 		aiCredits: 53_000_000,
 		recipientsPerMonth: null,
 		campaignEmails: 0,
@@ -216,6 +226,8 @@ export const ADDONS = {
 		team: 10,
 		organization: 79,
 		kbFragments500: 15,
+		/** +50 GB de almacenamiento por empresa. */
+		storage50Gb: 5,
 		aiCredits1M: 3,
 		campaignEmails1000: 2.5,
 		voiceMinute: 0.15,
@@ -232,6 +244,8 @@ export const ADDONS = {
 		activeContacts100: 5,
 		user: 10,
 		kbFragments500: 15,
+		/** +50 GB de almacenamiento por empresa. */
+		storage50Gb: 5,
 		aiCredits1M: 3,
 		onboarding: 149,
 	},

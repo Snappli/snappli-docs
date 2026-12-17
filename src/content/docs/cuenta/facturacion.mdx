@@ -45,6 +45,7 @@ En **Complementos** amplías tu plan sin cambiarlo.
 | Equipo extra | {formatUsd(ADDONS.full.team)}/mes | Mensual |
 | Empresa extra | {formatUsd(ADDONS.full.organization)}/mes | Mensual |
 | +500 fragmentos de conocimiento | {formatUsd(ADDONS.full.kbFragments500)}/mes | Mensual |
+| +50 GB de almacenamiento | {formatUsd(ADDONS.full.storage50Gb)}/mes | Mensual |
 | +1M créditos de IA | {formatUsd(ADDONS.full.aiCredits1M)} | Por uso (postpago). Se activa en **Uso** |
 | +1.000 emails de campaña | {formatUsd(ADDONS.full.campaignEmails1000)} | Se confirma al lanzar la campaña |
 | Minuto de voz con IA | {formatUsd(ADDONS.full.voiceMinute)} | Por uso (postpago). Se activa en **Uso** con un tope de minutos |
@@ -60,8 +61,22 @@ En **Complementos** amplías tu plan sin cambiarlo.
 | +100 contactos | {formatUsd(ADDONS.ws.activeContacts100)} |
 | Usuario extra | {formatUsd(ADDONS.ws.user)}/mes |
 | +500 fragmentos de conocimiento | {formatUsd(ADDONS.ws.kbFragments500)}/mes |
+| +50 GB de almacenamiento | {formatUsd(ADDONS.ws.storage50Gb)}/mes |
 | +1M créditos de IA | {formatUsd(ADDONS.ws.aiCredits1M)} |
 | Onboarding asistido | {formatUsd(ADDONS.ws.onboarding)} (pago único) |
+
+### Cuándo se cobran los complementos mensuales
+
+- **Con tarjeta en Ecuador**: el complemento se cobra **completo (1 mes)** el día que lo compras y se renueva cada mes **en esa fecha**, con su propia factura. Si lo compras el **mismo día en que se renueva tu plan**, va en el cobro y la factura del plan. Si sumas unidades a un complemento que ya tienes, pagas solo la parte que queda hasta su próxima renovación.
+- **Con tarjeta internacional**: con plan mensual, el complemento se suma a tu suscripción y el proporcional va en la **siguiente factura del plan**.
+
+## Almacenamiento
+
+Cada empresa tiene un espacio para sus archivos: adjuntos de los chats, documentos de la base de conocimiento, archivos de los campos de contacto y recursos de los equipos. El espacio incluido depende del plan (ver las tablas de arriba) y lo ves en **Uso → Almacenamiento**.
+
+- Te avisamos por correo al llegar al **80 %**.
+- Al llegar al tope, se bloquean solo los archivos que **subes tú o tu equipo** (desde el panel o la API). Lo que te envían tus contactos **siempre se guarda**, así no pierdes mensajes.
+- Para liberar espacio, borra documentos o archivos que ya no uses, o suma **+50 GB** con el complemento de almacenamiento.
 
 ## Horas de soporte gestionado
 
@@ -77,7 +92,7 @@ En **Uso** ves de un vistazo el consumo del mes:
 
 - **Próxima factura (estimado)**: plan + complementos + extras del mes, con lo que llevas consumido hoy.
 - **Anillos** de contactos activos, créditos de IA y minutos de voz.
-- **Una barra por recurso** (contactos, IA, conocimiento, voz, campañas, usuarios, equipos y canales). El color indica el estado: dentro del plan, cerca del límite (80%), agotado o con extra. Si pasaste lo incluido, el tramo extra aparece rayado.
+- **Una barra por recurso** (contactos, IA, conocimiento, almacenamiento, voz, campañas, usuarios, equipos y canales). El color indica el estado: dentro del plan, cerca del límite (80%), agotado o con extra. Si pasaste lo incluido, el tramo extra aparece rayado.
 - **Desgloses**: qué documentos ocupan más fragmentos de conocimiento y cuántos minutos de voz fueron de llamadas entrantes, salientes o de campañas, y por WhatsApp o por teléfono.
 - **Número telefónico** (si lo tienes): tus números y los **minutos con agente** usados e incluidos.
 - **Cuándo se reinicia** el cupo (el día 1 de cada mes, hora UTC).
@@ -91,7 +106,7 @@ En **Historial**, debajo de las barras, ves el uso de cada mes desde que empezas
 - **Toca un mes** (o elígelo arriba, junto al título) para ver todo su uso, el plan que tenías y los extras que se cobraron.
 - **Comparar con**: elige si comparas con el mes anterior, con el mismo mes del año pasado o con el promedio de los últimos 6 meses.
 - Cada mes queda **fijo al cerrarse**: borrar contactos o conversaciones después no cambia lo que se registró.
-- Los meses anteriores a que se activara el historial se calcularon a partir de tu actividad, por eso **no muestran el límite** del plan de entonces. El conocimiento, los usuarios y los canales solo tienen historial desde que se activó.
+- Los meses anteriores a que se activara el historial se calcularon a partir de tu actividad, por eso **no muestran el límite** del plan de entonces. El conocimiento, el almacenamiento, los usuarios y los canales solo tienen historial desde que se activó.
 
 Con el botón **⚙** de contactos, IA, voz y horas de soporte activas los **cobros por uso** (postpago), para seguir operando cuando superas lo incluido en tu plan. Solo el propietario puede cambiarlos:
 
@@ -105,7 +120,7 @@ Los **emails de campaña** adicionales no se activan en Uso: cuando una campaña
 
 Los cobros por uso de un mes se cobran en la **siguiente factura**.
 
-Si pagas con tarjeta en Ecuador, el consumo extra de un mes viaja en el **cobro de tu siguiente renovación** (plan o complemento) y sale como una línea más de la misma factura. Si no tienes otra renovación próxima (por ejemplo, un plan anual sin complementos mensuales), se cobra aparte al cerrar el mes. Si el consumo extra de un mes no llega a **1 USD** (sin IVA), no se cobra: se suma al del mes siguiente.
+Si pagas con tarjeta en Ecuador, el consumo extra de un mes viaja en el **cobro de la siguiente renovación de tu plan mensual** y sale como una línea más de la misma factura (no va con la renovación de un complemento). Con plan anual, o si cancelaste la renovación, se cobra aparte al cerrar el mes. Si el consumo extra de un mes no llega a **1 USD** (sin IVA), no se cobra: se suma al del mes siguiente.
 
 ## Qué pasa al acercarte al límite
 
