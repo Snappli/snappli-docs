@@ -30,12 +30,13 @@ Depende de tu rol; el asistente nunca ve más que tú.
 | Carga por agente | Propietario, Administrador, Gestor comercial y Supervisor |
 | Campañas y oportunidades de campaña | Propietario, Administrador y Gestor comercial |
 | Consumo del plan | Propietario y Administrador |
+| Base de conocimiento del bot: documentos, búsqueda y lectura | Propietario y Administrador |
 
 Los contactos que rechazaron el aviso de protección de datos no se muestran. El rol **Solo lectura** puede consultar, pero nunca dejar propuestas.
 
 ## Propuestas
 
-Disponibles desde el plan **Business**. Si diste permiso al conectar, el asistente puede dejar propuestas. Si subes de plan con el asistente ya conectado, desconéctalo y vuelve a conectarlo para dar ese permiso. No se aplica nada hasta que las apruebas en **Mi cuenta → Asistente de IA → Propuestas**.
+Disponibles desde el plan **Business**. Das o quitas el permiso al conectar el asistente o después, con el interruptor **Permitir propuestas** de cada conexión en **Mi cuenta → Asistente de IA**. No hace falta volver a conectar; si el asistente no las ofrece, abre un chat nuevo. No se aplica nada hasta que las apruebas en **Mi cuenta → Asistente de IA → Propuestas**.
 
 | Propuesta | Quién puede aprobarla |
 | --- | --- |
@@ -43,7 +44,10 @@ Disponibles desde el plan **Business**. Si diste permiso al conectar, el asisten
 | Crear un contacto | Quien puede operar contactos |
 | Borrador de respuesta (nunca se envía; puedes copiarlo) | Propietario, Administrador, Supervisor y Agente |
 | Plantilla de WhatsApp (se envía a Meta para revisión al aprobar) | Propietario y Administrador |
+| Texto para la base de conocimiento, nuevo o que reemplaza un documento de texto (la IA lo usa con tus clientes al aprobarlo) | Propietario y Administrador |
 | Borrador de campaña (queda sin fecha de envío) | Propietario, Administrador y Gestor comercial |
+
+Los PDF, páginas web y Google Docs de la [base de conocimiento](/producto/base-de-conocimiento/) no se reemplazan desde el asistente; puede proponer un texto nuevo con lo que falte.
 
 Al aprobar, Snappli aplica el cambio **con tus permisos**, no con los del asistente. Las propuestas caducan a los 14 días y cada persona puede tener hasta 50 pendientes. Los administradores ven las de toda la empresa; los demás, solo las suyas.
 
