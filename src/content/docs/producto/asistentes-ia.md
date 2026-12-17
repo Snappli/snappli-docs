@@ -50,6 +50,8 @@ Disponibles desde el plan **Business**. Das o quitas el permiso al conectar el a
 | Propuesta | Quién puede aprobarla |
 | --- | --- |
 | Cambiar la etapa, las etiquetas o los datos de un contacto, o añadir una nota | Quien puede operar ese contacto |
+| Poner o quitar las mismas etiquetas a varios contactos a la vez (hasta 300, una lista o un segmento) | Quien puede operar contactos; se aplica solo a los que esa persona ve |
+| Crear una etiqueta nueva y, si quieres, ponérsela a varios contactos | Propietario y Administrador |
 | Crear un contacto | Quien puede operar contactos |
 | Seguimiento en la agenda | Quien puede operar ese contacto |
 | Asignar un chat a alguien del mismo equipo | Propietario, Administrador, Gestor comercial y Supervisor (solo a sus agentes) |
@@ -64,7 +66,7 @@ Antes de aprobar ves exactamente qué cambia: en un contacto, el valor actual y 
 
 Al aprobar, Snappli aplica el cambio **con tus permisos**, no con los del asistente. Las propuestas caducan a los 14 días y cada persona puede tener hasta 50 pendientes. Los administradores ven las de toda la empresa; los demás, solo las suyas.
 
-Los **segmentos** son la excepción: el asistente puede crearlos directamente, pero siempre como **Solo yo**, para que nadie más los vea hasta que tú los compartas. Un segmento no envía nada.
+Los **segmentos** son la excepción: el asistente puede crearlos directamente, pero siempre como **Solo yo**, para que nadie más los vea hasta que tú los compartas. Un segmento no envía nada. Antes de crearlo puede decirte cuántos contactos entran, y puede filtrar también por tus campos de contacto. Después puede cambiar o borrar los segmentos tuyos que sigan en **Solo yo** (no los compartidos ni los que usa una campaña); borrar un segmento no borra contactos.
 
 ### Mejorar tu bot con las preguntas sin respuesta
 
