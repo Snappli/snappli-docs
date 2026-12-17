@@ -15,9 +15,17 @@ El asistente **nunca envía mensajes ni cambia datos por sí solo**. Solo ve lo 
    - **Claude:** Ajustes → Conectores → Añadir conector personalizado.
    - **ChatGPT:** Ajustes → Apps → Modo desarrollador → Crear app (autenticación OAuth).
    - **Gemini:** Personalizar → Conectores → Añadir conector personalizado.
-4. Se abre una ventana de Snappli: elige la empresa y aprueba el acceso. Si el asistente pide poder dejar propuestas y tu plan es Business o superior, verás la casilla **Permitir que deje propuestas**; es opcional.
+4. Se abre una ventana de Snappli: elige la empresa y aprueba el acceso. Si el asistente pide poder dejar propuestas y tu plan es Business o superior, verás la casilla **Permitir que deje propuestas**; es opcional. También puedes ponerle un **nombre** a la conexión, por ejemplo «Claude del trabajo».
+
+### Si tienes varias conexiones
+
+Snappli no recibe la cuenta con la que entraste a Claude, ChatGPT o Gemini. Para distinguirlas, cada conexión muestra su nombre (cámbialo con el lápiz), el navegador desde el que la aprobaste, la fecha y el último uso. Si hay varias del mismo asistente, las que llevan más de 30 días sin uso aparecen marcadas para que decidas si desconectarlas.
 
 Puedes desconectar tu asistente en **Mi cuenta → Asistente de IA**. Los administradores ven y desconectan los de toda la empresa en **Configuración → Asistentes de IA**; si apagan la función, se desconectan todos.
+
+## Qué puedes pedirle
+
+En **Mi cuenta → Asistente de IA → Qué puedes pedirle** tienes ejemplos listos para copiar, agrupados por tarea. Solo se copian los que ya puedes usar; en los demás ves qué falta: un plan superior, que tu empresa lo active, conectar tu asistente o permitirle propuestas. Lo reservado a otros roles aparece al final. La pestaña se ve en todos los planes.
 
 ## Qué puede consultar
 
@@ -28,9 +36,10 @@ Depende de tu rol; el asistente nunca ve más que tú.
 | Contactos, conversaciones, seguimientos, pipeline, segmentos, resumen del día | Según tu alcance en Snappli |
 | Contactos detenidos y chats en riesgo | Roles que atienden contactos o el inbox |
 | Carga por agente | Propietario, Administrador, Gestor comercial y Supervisor |
-| Campañas y oportunidades de campaña | Propietario, Administrador y Gestor comercial |
+| Campañas, oportunidades de campaña y quién respondió, quién no y a quién no le llegó | Propietario, Administrador y Gestor comercial |
 | Consumo del plan | Propietario y Administrador |
 | Base de conocimiento del bot: documentos, búsqueda y lectura | Propietario y Administrador |
+| Preguntas que el bot no supo responder, agrupadas por las más repetidas | Propietario y Administrador |
 
 Los contactos que rechazaron el aviso de protección de datos no se muestran. El rol **Solo lectura** puede consultar, pero nunca dejar propuestas.
 
@@ -42,6 +51,8 @@ Disponibles desde el plan **Business**. Das o quitas el permiso al conectar el a
 | --- | --- |
 | Cambiar la etapa, las etiquetas o los datos de un contacto, o añadir una nota | Quien puede operar ese contacto |
 | Crear un contacto | Quien puede operar contactos |
+| Seguimiento en la agenda | Quien puede operar ese contacto |
+| Asignar un chat a alguien del mismo equipo | Propietario, Administrador, Gestor comercial y Supervisor (solo a sus agentes) |
 | Borrador de respuesta (nunca se envía; puedes copiarlo) | Propietario, Administrador, Supervisor y Agente |
 | Plantilla de WhatsApp (se envía a Meta para revisión al aprobar) | Propietario y Administrador |
 | Texto para la base de conocimiento, nuevo o que reemplaza un documento de texto (la IA lo usa con tus clientes al aprobarlo) | Propietario y Administrador |
@@ -49,9 +60,20 @@ Disponibles desde el plan **Business**. Das o quitas el permiso al conectar el a
 
 Los PDF, páginas web y Google Docs de la [base de conocimiento](/producto/base-de-conocimiento/) no se reemplazan desde el asistente; puede proponer un texto nuevo con lo que falte.
 
+Antes de aprobar ves exactamente qué cambia: en un contacto, el valor actual y el nuevo; en una plantilla, el mensaje con sus ejemplos, el pie y los botones. Puedes aprobar varias a la vez, menos las plantillas, que se aprueban de una en una porque se envían a Meta.
+
 Al aprobar, Snappli aplica el cambio **con tus permisos**, no con los del asistente. Las propuestas caducan a los 14 días y cada persona puede tener hasta 50 pendientes. Los administradores ven las de toda la empresa; los demás, solo las suyas.
 
 Los **segmentos** son la excepción: el asistente puede crearlos directamente, pero siempre como **Solo yo**, para que nadie más los vea hasta que tú los compartas. Un segmento no envía nada.
+
+### Mejorar tu bot con las preguntas sin respuesta
+
+Pídele «Ayúdame a responder las preguntas que el bot no supo contestar». El asistente revisa las más repetidas, te pide los datos que faltan y deja una propuesta por cada texto, que indica qué preguntas responde. Cuando la apruebas y el bot ya puede usar el texto, esas preguntas y sus repetidas pasan solas a **Atendidas**. Si el texto no se puede procesar, siguen pendientes; y si una se marcó por error, puedes reabrirla en **Preguntas sin respuesta**.
+
+### Seguimientos y reparto de chats
+
+- **Seguimientos:** «Recuérdame llamar a Ana el jueves a las 10» deja un seguimiento para la [Agenda](/producto/agenda/). La hora es la de tu zona horaria y queda a tu nombre, aunque lo apruebe otra persona. Quienes dirigen un equipo pueden ponerlo a nombre de otro miembro.
+- **Reparto de chats:** «Reparte los chats sin responder entre mi equipo» deja una propuesta por chat, siempre entre personas del mismo equipo. Si el chat se cierra o cambia de encargado antes de aprobarla, no se aplica y te lo indica.
 
 ## Seguridad
 
