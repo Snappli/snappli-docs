@@ -14,11 +14,25 @@ Cada equipo usa un modo de **handoff humano**:
 | Modo | Comportamiento |
 |------|----------------|
 | **Cola compartida** | La conversación entra sin dueño; cualquier agente del equipo la toma |
-| **Asignación automática** | Se asigna automáticamente (round-robin) a un agente disponible |
+| **Asignación automática** | Se asigna automáticamente a un agente, por turnos y primero entre los disponibles |
 
 En el inbox, la bandeja **Cola sin asignar** muestra justo las conversaciones pendientes sin agente.
 
-A qué agentes se puede asignar (solo disponibles, conectados o cualquiera) y en qué horario se define en **Automatizaciones → Configuración general**, pestaña **Atención humana**. Fuera del [horario de atención](/producto/agentes/#horario-de-atención) no se asigna a nadie: la conversación espera en la cola del equipo.
+A qué agentes se puede asignar (solo disponibles, conectados o cualquiera) y en qué horario se define en **Automatizaciones → Configuración general**, pestaña **Atención humana**. Fuera del [horario de atención](/producto/agentes/#horario-de-atención) no se asigna a nadie: la conversación espera en la cola del equipo, salvo que el equipo incluya a los desconectados.
+
+### Reparto igual, incluidos los desconectados
+
+Con **Asignación automática** puedes activar **Incluir a los desconectados** en **Configurar equipo**. Sirve para que todos reciban la misma cantidad de contactos nuevos:
+
+- Cada contacto que la IA pasa a una persona va al agente que lleva **más tiempo sin recibir uno**, esté conectado o no.
+- También se asigna **fuera del horario de atención**. El contacto recibe igual el aviso de horario.
+- No cuenta el máximo de conversaciones ni a qué agentes se puede asignar según Automatizaciones.
+- Quien entra nuevo al equipo se suma a la rueda desde ese momento, sin recuperar lo anterior.
+- Para sacar a alguien del turno, por ejemplo en vacaciones, apaga **Recibe conversaciones** en **Equipo**. En modo cartera, sus contactos le siguen llegando.
+- Las **llamadas** no usan este turno: suenan a quien puede contestar en ese momento.
+- Los contactos de prueba no gastan turno.
+
+En **Configurar equipo** ves cuántos contactos nuevos recibió cada agente en los últimos 30 días, o desde que activaste la opción.
 
 ## Cartera: un responsable fijo por contacto
 
@@ -26,8 +40,8 @@ En **Configurar equipo → Contactos** eliges cómo se trata a un cliente que vu
 
 | Opción | Comportamiento |
 |--------|----------------|
-| **Reparto por conversación** | Cada vez que la IA pasa una conversación a una persona, se reparte de nuevo. Es lo habitual en soporte. |
-| **Cartera** | Quien atiende a un contacto por primera vez en ese equipo (por reparto o porque lo toma) queda como su **responsable**. Las siguientes conversaciones de ese contacto, de cualquier canal, van **siempre** a esa persona, sin pasar por el reparto. Es lo habitual en ventas. |
+| **Se reparten cada vez** | Cada vez que la IA pasa una conversación a una persona, se reparte de nuevo. Es lo habitual en soporte. |
+| **Responsable fijo (cartera)** | Quien atiende a un contacto por primera vez en ese equipo (por reparto o porque lo toma) queda como su **responsable**. Las siguientes conversaciones de ese contacto, de cualquier canal, van **siempre** a esa persona, sin pasar por el reparto. Es lo habitual en ventas. |
 
 En modo cartera:
 
@@ -49,7 +63,7 @@ En modo cartera:
 
 ## Cierre por inactividad
 
-En **Configurar equipo → Resolver si el contacto no responde** puedes dar a cada equipo su propio plazo (24 h, 48 h, 72 h, 7 días o **Nunca**), por ejemplo más largo en ventas que en soporte. Con **Igual que en Automatización** usa el de [Atención humana](/producto/agentes/#atención-humana). Solo en Snappli completo.
+En **Configurar equipo → Cerrar si deja de escribir** puedes dar a cada equipo su propio plazo (24 h, 48 h, 72 h, 7 días o **Nunca**), por ejemplo más largo en ventas que en soporte. Con **Igual que en Automatización** usa el de [Atención humana](/producto/agentes/#atención-humana). Solo en Snappli completo.
 
 ## Enrutamiento por canal
 
