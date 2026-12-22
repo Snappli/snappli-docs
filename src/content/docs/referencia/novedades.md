@@ -9,6 +9,7 @@ Registro de cambios destacados. Las fechas siguen el formato AAAA-MM-DD.
 
 ## 2026-12
 
+- **Cambiar de plan** (2026-12-22) — al subir eliges si el cambio es hoy o en tu próxima fecha de cobro; al bajar, se aplica en esa fecha y hoy no pagas nada. Puedes deshacerlo antes y funciona igual con cualquier tarjeta. Ver [Cambiar de plan](/cuenta/facturacion/#cambiar-de-plan).
 - **Reparto igualitario en los equipos** (2026-12-22) — con **Incluir a los desconectados**, todos los agentes del equipo reciben la misma cantidad de contactos nuevos, por turnos y aunque no estén conectados. Ver [Equipos](/producto/equipos/).
 - **Formularios más claros** (2026-12-22) — los ajustes de Automatización, canales, plantillas y organización muestran una frase corta y dejan el detalle en el ⓘ, que también se abre al tocarlo en el celular. **Resolver si el contacto no responde** ahora se llama **Cerrar si deja de escribir**. Ver [Atención humana](/producto/agentes/#atención-humana).
 - **Informes: sección Pauta** (2026-12-22) — compara tus campañas y anuncios de Meta: contactos, nuevos y, en Snappli completo, ganados. Ver [Informes](/producto/informes/).
