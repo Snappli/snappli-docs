@@ -44,7 +44,7 @@ El agente deja de responder y pasa la conversación al inbox cuando se cumple al
 - **No escalar cuando…** — excepciones que el agente puede resolver solo (p. ej. *consultas simples de horario o precio*).
 - **Temas extra** — temas que se suman a la detección rápida (p. ej. *cancelación, reembolso*).
 - **Palabras clave** — si el mensaje contiene alguna, el agente deja de responder al instante.
-- **Inactividad** — escala si el contacto no responde en el tiempo que definas.
+- **Pasar a una persona si deja de escribir** — escala si el contacto no responde en el tiempo que definas.
 
 Además de esas reglas, la IA busca que cada conversación termine **resuelta o en manos de una persona**, sin quedar en el aire. Por eso pasa la conversación al inbox, sin que tengas que configurarlo, cuando el contacto pide hablar con una persona, está muy molesto, necesita algo que solo una persona puede hacer, o la conversación se atasca: el contacto repite lo que ya preguntó o se nota frustrado porque no le resuelven. Si el equipo tiene un [pipeline guiado](/producto/pipeline/#la-ia-guía-el-pipeline), también deriva al llegar a una etapa que solo mueve una persona. En el traspaso, el agente humano ve el motivo.
 
@@ -93,7 +93,7 @@ Los ajustes comunes a todos los agentes IA están en **Automatizaciones → Conf
 - **Avisar si el agente no responde** — mientras un chat está asignado a una persona, la IA no contesta. Con esta opción (**60 min** por defecto, de 1 a 1440) se avisa al agente y a los supervisores cuando un mensaje del contacto sigue sin respuesta. Cuenta solo el tiempo dentro del [horario de atención](#horario-de-atención) y avisa una vez por espera.
 - **La IA retoma el chat si el agente no responde** — apagada por defecto. Al activarla eliges los minutos (de horario de atención) tras los que la IA retoma un chat asignado cuyo agente no contestó. Libera el chat, deja una **nota interna**, avisa al agente (que puede tomarlo de nuevo) y la IA atiende con **alcance limitado**: avisa que el equipo ya tiene la solicitud y responde dudas simples con tu base de conocimiento, sin cerrar ventas ni prometer precios. Si un agente vuelve a escribir, la IA se retira. Solo actúa sobre chats con un mensaje sin responder de los últimos 3 días.
 - **Las campañas de llamadas no llaman a quien un agente atiende** — activa por defecto (solo en Snappli completo): las [campañas de llamadas IA](/producto/campanias/#campañas-de-llamadas-ia) omiten a los contactos con un chat activo asignado a una persona del equipo. Aparecen como omitidos en los resultados.
-- **Resolver si el contacto no responde** — resuelve sola una conversación cuando tu equipo o la IA ya respondió y el contacto lleva el plazo indicado sin escribir (**48 h** por defecto, de 1 a 720 h). Deja una nota interna y no avisa al agente. Lo que espera respuesta de tu equipo nunca se cierra solo. Cada equipo puede tener su [propio plazo](/producto/equipos/#cierre-por-inactividad). Así la bandeja **Míos** y los [informes](/producto/informes/) muestran solo lo que de verdad está pendiente.
+- **Cerrar si deja de escribir** — resuelve sola una conversación cuando tu equipo o la IA ya respondió y el contacto lleva el plazo indicado sin escribir (**48 h** por defecto, de 1 a 720 h). Deja una nota interna y no avisa al agente. Lo que espera respuesta de tu equipo nunca se cierra solo. Cada equipo puede tener su [propio plazo](/producto/equipos/#cierre-por-inactividad). Así la bandeja **Míos** y los [informes](/producto/informes/) muestran solo lo que de verdad está pendiente.
 
 ## Horario de atención
 
@@ -109,7 +109,7 @@ El horario indica cuándo hay personas disponibles. Con **Respetar horario de at
 
 ## Snappli para WhatsApp
 
-En **Snappli para WhatsApp** ([wa.snappli.io](https://wa.snappli.io)), el editor del agente incluye una sección **Atención humana** con el [horario de atención](#horario-de-atención), la asignación automática a agentes, el aviso de cola, **Avisar si el agente no responde**, **La IA retoma el chat si el agente no responde** y **Resolver si el contacto no responde**, que también puedes desactivar. En este producto el plazo es el mismo para toda la empresa.
+En **Snappli para WhatsApp** ([wa.snappli.io](https://wa.snappli.io)), el editor del agente incluye una sección **Atención humana** con el [horario de atención](#horario-de-atención), la asignación automática a agentes, el aviso de cola, **Avisar si el agente no responde**, **La IA retoma el chat si el agente no responde** y **Cerrar si deja de escribir**, que también puedes desactivar. En este producto el plazo es el mismo para toda la empresa.
 
 ## Flujo recomendado
 
