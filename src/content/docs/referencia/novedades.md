@@ -9,6 +9,8 @@ Registro de cambios destacados. Las fechas siguen el formato AAAA-MM-DD.
 
 ## 2026-12
 
+- **Reparto igualitario en los equipos** (2026-12-22) — con **Incluir a los desconectados**, todos los agentes del equipo reciben la misma cantidad de contactos nuevos, por turnos y aunque no estén conectados. Ver [Equipos](/producto/equipos/).
+- **Formularios más claros** (2026-12-22) — los ajustes de Automatización, canales, plantillas y organización muestran una frase corta y dejan el detalle en el ⓘ, que también se abre al tocarlo en el celular. **Resolver si el contacto no responde** ahora se llama **Cerrar si deja de escribir**. Ver [Atención humana](/producto/agentes/#atención-humana).
 - **Informes: sección Pauta** (2026-12-22) — compara tus campañas y anuncios de Meta: contactos, nuevos y, en Snappli completo, ganados. Ver [Informes](/producto/informes/).
 - **Pauta: imagen del anuncio y campañas** (2026-12-22) — el chat muestra el anuncio desde el que te escribieron, con su imagen. El filtro enseña primero los anuncios recientes y, si conectas tu cuenta publicitaria de Meta, agrupas contactos e informes por campaña. Ver [Contactos que llegan por pauta](/producto/contactos/#contactos-que-llegan-por-pauta).
 - **Pauta: contactos nuevos y resultados** (2026-12-21) — la ficha y los informes distinguen a quién trajo el anuncio de quién ya era contacto y volvió, y en Snappli completo ves cuántos se ganaron después. Los segmentos permiten elegir anuncios concretos, el Excel de contactos incluye el anuncio y el asistente de IA sabe desde qué anuncio le escriben. Ver [Contactos que llegan por pauta](/producto/contactos/#contactos-que-llegan-por-pauta).
