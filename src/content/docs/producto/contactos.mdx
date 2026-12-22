@@ -114,7 +114,7 @@ No confundir con las **etiquetas de inbox**, que se aplican a conversaciones. Ve
 
 Encima de la lista tienes tres botones:
 
-- **Filtros** — por etiquetas, agente, canal, **anuncio** (si te escriben desde anuncios de Meta) y tus campos de tipo lista. En Snappli completo, también por etapa del pipeline. Puedes marcar varias opciones de un grupo (se muestran los contactos que cumplan **alguna**) y combinar grupos (deben cumplirse **todos**). Cada grupo con «Sin…» te deja ver lo pendiente, por ejemplo **Sin asignar** o **Sin etiqueta**.
+- **Filtros** — por etiquetas, agente, canal, **anuncio** y **campaña** (si te escriben desde anuncios de Meta) y tus campos de tipo lista. En Snappli completo, también por etapa del pipeline. Puedes marcar varias opciones de un grupo (se muestran los contactos que cumplan **alguna**) y combinar grupos (deben cumplirse **todos**). Cada grupo con «Sin…» te deja ver lo pendiente, por ejemplo **Sin asignar** o **Sin etiqueta**.
 - **Fecha** — por **fecha de creación** o por **último mensaje del contacto** (en Snappli completo, también por cuándo **entró a la etapa actual**). Elige Hoy, Ayer, Últimos 7 o 30 días, Este mes, Mes pasado, o un rango con **Desde** y **Hasta**.
 - **Orden** — última actividad, más nuevos, más antiguos o nombre.
 
@@ -127,6 +127,21 @@ En Snappli completo, los filtros también se aplican al kanban, y con **Guardar 
 Si haces anuncios de Meta que abren un chat (clic a WhatsApp, y en Snappli completo también a Instagram o Messenger), Snappli guarda el primer anuncio desde el que te escribe cada contacto. Lo ves en la ficha, en **Origen: pauta**, con el título del anuncio, el canal, la fecha y si el anuncio **lo trajo** o si **ya era contacto y volvió**, y puedes filtrar la lista por **Anuncio**. Además, el contacto recibe la etiqueta **Pauta** la primera vez (si la quitas a mano, no vuelve a ponerse). En Snappli completo, además, un segmento puede usar la condición **Origen por pauta**: cualquier anuncio o los que elijas, solo contactos nuevos o solo los que volvieron.
 
 La etiqueta **Pauta** la pone Snappli según el anuncio real: la IA no la asigna por lo que diga el chat. El asistente de IA conoce el título y el texto del anuncio durante los 7 días siguientes, así que entiende un «quiero más información» sin tener que preguntar de qué.
+
+En el chat, el mensaje que llegó desde un anuncio muestra encima una tarjeta con su imagen, título, texto y enlace. Snappli guarda una copia de la imagen, porque los enlaces de Meta caducan. Si el anuncio es un video se usa su miniatura; si Meta no la envía, la tarjeta sale sin imagen.
+
+En el filtro **Anuncio** aparecen los que trajeron contactos en los últimos 30 días. Los más antiguos salen al buscarlos o con **Ver… sin contactos en los últimos 30 días**.
+
+### Agrupar los anuncios por campaña
+
+Meta no dice la campaña en el mensaje. Para verla, un administrador conecta la cuenta publicitaria de la empresa (solo lectura) en **Canales → Campañas de Meta**, o en **Organización → WhatsApp** en Snappli para WhatsApp:
+
+1. En Meta Business, ve a **Configuración → Usuarios del sistema** y crea uno.
+2. Asígnale tu cuenta publicitaria con permiso para ver el rendimiento.
+3. Genera un token con el permiso `ads_read`, sin caducidad, desde una app de tu empresa.
+4. Pégalo en Snappli. Se guarda cifrado.
+
+Desde entonces puedes filtrar contactos por **Campaña**, ver la pauta por campaña en Informes y, en Snappli completo, crear segmentos con **Campaña de Meta**, que incluyen también los anuncios que añadas después a esa campaña. Las publicaciones promocionadas pueden quedar **Sin campaña**: Meta las identifica por la publicación, no por el anuncio.
 
 Cuentan solo los contactos que escribieron **después** de que esta función estuviera activa: los anteriores no tienen origen. Si el anuncio lleva a una página web y de ahí a WhatsApp, Meta no informa el anuncio y el contacto no queda marcado. Si un contacto vuelve por otro anuncio, se conserva el primero como su origen. Cuántos contactos trajo cada anuncio en un período está en [Informes](/producto/informes/).
 
