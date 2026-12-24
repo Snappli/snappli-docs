@@ -5,7 +5,7 @@ description: Seguimientos con fecha para volver a llamar o escribir a un contact
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-La **Agenda** es la lista de seguimientos del equipo. Un seguimiento es un pendiente con fecha sobre un contacto: llamar, escribir, una reunión u otra tarea.
+La **Agenda** es la lista de seguimientos del equipo. Un seguimiento es un pendiente con fecha sobre un contacto: llamar, escribir, una reunión, una visita u otra tarea.
 
 Está en el menú principal, entre Inbox y Contactos.
 
@@ -21,10 +21,23 @@ El **pipeline** sigue diciendo en qué etapa está el contacto. No es el lugar d
 
 En la ficha del contacto, sección **Seguimientos**:
 
-1. Elige el tipo (llamar, escribir, reunión u otro).
+1. Elige el tipo (llamar, escribir, reunión, visita u otro).
 2. Pon la fecha, la hora y qué hay que hacer.
 3. Si eres supervisor o administrador, puedes asignarlo a otro miembro. Un agente lo deja asignado a sí mismo.
 4. Guarda con **Agendar**.
+
+## Los que anota la IA
+
+Si un contacto pide por chat una visita, una reunión, que lo llamen o que le escriban un día y a una hora concretos, la IA puede anotarlo en la Agenda. Está apagado al principio. Se activa en cada agente de IA, en **Agenda → Anotar visitas y seguimientos en la agenda**.
+
+- Queda con la marca **Por confirmar**. La IA no conoce la disponibilidad del equipo: le dice al contacto que un asesor se lo confirmará, nunca que la cita está confirmada.
+- El responsable es el agente del chat. Si no hay, quien lleva al contacto o el miembro del equipo con menos seguimientos pendientes. Recibe un aviso y en el chat queda una nota interna.
+- Si el contacto cambia el día o la hora, se mueve el mismo seguimiento y vuelve a **Por confirmar**.
+- La IA pide otra fecha si la hora ya pasó o faltan más de 180 días. Si cae fuera del horario de atención, la anota y lo advierte.
+
+Cuando lo acuerdes con el contacto, pulsa **Confirmar**, o **Cambiar fecha** si queda a otra hora. Snappli no le envía ningún mensaje: escríbele tú.
+
+En las llamadas con IA funciona distinto: ver [Rellamadas](/producto/llamadas-ia-salientes/#rellamadas-llámame-más-tarde).
 
 ## Verlos
 
