@@ -9,6 +9,7 @@ Registro de cambios destacados. Las fechas siguen el formato AAAA-MM-DD.
 
 ## 2026-12
 
+- **Responsable desde que hay interés** (2026-12-30) — en los equipos con responsable fijo puedes activar **Asignar en cuanto muestre interés**: el contacto recibe un agente por turnos sin esperar a que la IA lo derive, y la IA sigue respondiendo. Ver [Equipos](/producto/equipos/#asignar-en-cuanto-muestre-interés).
 - **Visitas en la agenda** (2026-12-24) — hay un tipo de seguimiento nuevo, **Visita**, y la IA puede anotar en la agenda las visitas, llamadas, mensajes o reuniones que un contacto pide por chat. Quedan **Por confirmar** hasta que alguien del equipo lo acuerde. Se activa en cada agente de IA. Ver [Agenda](/producto/agenda/#los-que-anota-la-ia).
 - **Cambiar de plan** (2026-12-22) — al subir eliges si el cambio es hoy o en tu próxima fecha de cobro; al bajar, se aplica en esa fecha y hoy no pagas nada. Puedes deshacerlo antes y funciona igual con cualquier tarjeta. Ver [Cambiar de plan](/cuenta/facturacion/#cambiar-de-plan).
 - **Reparto igualitario en los equipos** (2026-12-22) — con **Incluir a los desconectados**, todos los agentes del equipo reciben la misma cantidad de contactos nuevos, por turnos y aunque no estén conectados. Ver [Equipos](/producto/equipos/).
